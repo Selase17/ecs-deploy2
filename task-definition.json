@@ -1,15 +1,13 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:eu-central-1:471112610438:task-definition/jomacs-ecs-deploy-td:1",
+  "taskDefinitionArn": "arn:aws:ecs:eu-central-1:713621183326:task-definition/ecs_deploy2_td:1",
   "containerDefinitions": [
     {
-      "name": "jomacs-ecs-container",
-      "image": "471112610438.dkr.ecr.eu-central-1.amazonaws.com/getdzidon/jomacs-ecs-deploy:latest",
-      "cpu": 1024,
-      "memory": 3072,
-      "memoryReservation": 1024,
+      "name": "ecs-deplo2_container",
+      "image": "713621183326.dkr.ecr.eu-central-1.amazonaws.com/selase17/ecs_deploy2",
+      "cpu": 0,
       "portMappings": [
         {
-          "name": "jomacs-ecs-container-80-tcp",
+          "name": "ecs-deplo2_container-80-tcp",
           "containerPort": 80,
           "hostPort": 80,
           "protocol": "tcp",
@@ -25,7 +23,7 @@
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/jomacs-ecs-deploy-td",
+          "awslogs-group": "/ecs/ecs_deploy2_td",
           "awslogs-create-group": "true",
           "awslogs-region": "eu-central-1",
           "awslogs-stream-prefix": "ecs"
@@ -35,9 +33,9 @@
       "systemControls": []
     }
   ],
-  "family": "jomacs-ecs-deploy-td",
-  "taskRoleArn": "arn:aws:iam::471112610438:role/ecsTaskExecutionRole",
-  "executionRoleArn": "arn:aws:iam::471112610438:role/ecsTaskExecutionRole",
+  "family": "ecs_deploy2_td",
+  "taskRoleArn": "arn:aws:iam::713621183326:role/ecsTaskExecutionRole",
+  "executionRoleArn": "arn:aws:iam::713621183326:role/ecsTaskExecutionRole",
   "networkMode": "awsvpc",
   "revision": 1,
   "volumes": [],
@@ -56,9 +54,6 @@
       "name": "com.amazonaws.ecs.capability.docker-remote-api.1.19"
     },
     {
-      "name": "com.amazonaws.ecs.capability.docker-remote-api.1.21"
-    },
-    {
       "name": "com.amazonaws.ecs.capability.task-iam-role"
     },
     {
@@ -75,16 +70,22 @@
     }
   ],
   "placementConstraints": [],
-  "compatibilities": ["EC2", "MANAGED_INSTANCES", "FARGATE"],
-  "requiresCompatibilities": ["FARGATE"],
+  "compatibilities": [
+    "EC2",
+    "MANAGED_INSTANCES",
+    "FARGATE"
+  ],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
   "cpu": "1024",
   "memory": "3072",
   "runtimePlatform": {
     "cpuArchitecture": "X86_64",
     "operatingSystemFamily": "LINUX"
   },
-  "registeredAt": "2026-02-28T21:47:49.747Z",
-  "registeredBy": "arn:aws:iam::471112610438:root",
+  "registeredAt": "2026-03-19T10:24:22.146Z",
+  "registeredBy": "arn:aws:iam::713621183326:root",
   "enableFaultInjection": false,
   "tags": []
 }
